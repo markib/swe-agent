@@ -1,16 +1,11 @@
-from src.swe_agent.retrieval.embedding_service import (
-    EmbeddingService,
-)
-
-from src.swe_agent.retrieval.qdrant_service import (
-    QdrantService,
-)
+from src.swe_agent.retrieval.container import Container
 
 
 class RetrievalService:
     def __init__(self):
-        self.embedder = EmbeddingService()
-        self.qdrant = QdrantService()
+        container = Container()
+        self.embedder = container.embedder
+        self.qdrant = container.qdrant
 
     def retrieve_functions(
         self,
@@ -22,5 +17,5 @@ class RetrievalService:
 
         return self.qdrant.search(
             embedding,
-            limit,
+            limit=limit,
         )

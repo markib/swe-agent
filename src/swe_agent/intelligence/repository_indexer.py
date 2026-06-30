@@ -1,16 +1,17 @@
 import hashlib
 
 from swe_agent.services.repo_service import RepoService
-from swe_agent.retrieval.container import embedder, qdrant
-from swe_agent.indexers.ast_function_indexer import ASTFunctionIndexer
+from swe_agent.retrieval.container import  Container
+from swe_agent.intelligence.ast_indexer import ASTIndexer
 
 
 class RepositoryIndexer:
     def __init__(self):
         self.repo = RepoService()
-        self.embedder = embedder
-        self.qdrant = qdrant
-        self.indexer = ASTFunctionIndexer()
+        container = Container()
+        self.embedder = container.embedder
+        self.qdrant = container.qdrant
+        self.indexer = ASTIndexer()
 
     def index_repository(self):
 

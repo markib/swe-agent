@@ -1,45 +1,38 @@
-from typing import TypedDict, List
-from pydantic import Field
-
+from pydantic import BaseModel, Field, ConfigDict
+from typing import List, Dict, Optional
 from src.swe_agent.models.plan import Plan
-from src.swe_agent.retrieval.embedding_service import EmbeddingService
-from src.swe_agent.retrieval.qdrant_service import QdrantService
+from src.swe_agent.core.runtime import RuntimeContext
 
 
-
-class SWEState(TypedDict):
-    # User request
+class SWEState(BaseModel):
     issue: str
 
-    # decomposition
-    subtasks: List[str] 
+    subtasks: List[str] = Field(default_factory=list)
 
-    # Context
-    repo_files: List[str] 
-    selected_files: List[str] 
+    repo_files: List[str] = Field(default_factory=list)
+    selected_files: List[str] = Field(default_factory=list)
 
-    # Planning
-    plan: Plan | None = None
+    plan: Optional[Plan] = None
     failure_analysis: str = ""
 
-    # Generated patch
-    patch: str
+    patch: str = ""
 
-    # Self-healing loop
-    iteration: int
-    max_iterations: int
+    iteration: int = 0
+    max_iterations: int = 10
 
-    # Test information
-    failing_tests: str
-    test_output: str
-    tests_passed: bool
+    failing_tests: str = ""
+    test_output: str = ""
+    tests_passed: bool = False
 
-    # Memory + retrieval
     qdrant_results: List[dict] = Field(default_factory=list)
-  
 
-    # Providers
-    planner_provider: str
-    coder_provider: str
-    reviewer_provider: str
-    embedder_provider: str 
+    # ⚠️ runtime dependencies (DO NOT serialize)
+    # runtime: Optional[RuntimeContext] = Field(default=None, exclude=True)
+    
+    planner_provider: str = ""
+    coder_provider: str = ""
+    reviewer_provider: str = ""
+    embedder_provider: str = ""
+
+    # 🔥 IMPORTANT: allow external Python objects
+    model_config = ConfigDict(arbitrary_types_allowed=True)

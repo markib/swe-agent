@@ -5,11 +5,15 @@ class Settings(BaseSettings):
     llm_provider: str = "ollama"
    
     gemini_api_key: str = ""
-    gemini_model: str = "h"
+    gemini_model: str = ""
 
-    planner_provider: str = "gemini"
-    coder_provider: str = "ollama"
-    reviewer_provider: str = "ollama"
+    nvdia_api_key: str = ""
+    nvidia_model: str = ""
+    nvdia_url: str = ""
+    
+    planner_provider: str = ""
+    coder_provider: str = ""
+    reviewer_provider: str = ""
 
     default_provider: str = "ollama"
 

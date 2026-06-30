@@ -1,7 +1,7 @@
-# swe_agent/container.py
+from .embedding_service import EmbeddingService
+from .qdrant_service import QdrantService
 
-from src.swe_agent.retrieval.embedding_service import EmbeddingService
-from src.swe_agent.retrieval.qdrant_service import QdrantService
-
-embedder = EmbeddingService()
-qdrant = QdrantService()
+class Container:
+    def __init__(self):
+        self.embedder = EmbeddingService()
+        self.qdrant = QdrantService()

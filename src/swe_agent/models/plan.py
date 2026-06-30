@@ -8,6 +8,6 @@ class Plan(BaseModel):
         default_factory=list
     )
 
-    fix_strategy: str = ""
+    fix_strategy: list[str] = Field(default_factory=list)
 
     confidence: float = 0.0

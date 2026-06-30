@@ -1,17 +1,12 @@
-from src.swe_agent.retrieval.embedding_service import (
-    EmbeddingService,
-)
-from src.swe_agent.retrieval.qdrant_service import (
-    QdrantService,
-)
+from src.swe_agent.retrieval.container import Container
 
 
 class FunctionSelector:
     def __init__(self):
+        container = Container()
 
-        self.embedder = EmbeddingService()
-
-        self.qdrant = QdrantService()
+        self.embedder = container.embedder
+        self.qdrant = container.qdrant
 
     def select(
         self,
